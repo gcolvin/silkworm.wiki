@@ -20,16 +20,16 @@ Transactional state is maintained in a master file listing the current and histo
 
 Create new key and value files.
 
-Make historical and working copies of transaction file.
+Make historical and working copies of master file.
 
-Append paths to key and value files to working copy of transaction file.
+Append paths to key and value files to working copy of master file.
 
 ### Process
 
 * Append values to values files.
 * Insert keys into key files.
 * On failure, roll back: unlink all files and copies of files.
-* On success, commit: replace current copy of transaction file with working copy.
+* On success, commit: replace current copy of master file with working copy.
 
 ### Data Structures
 
@@ -66,6 +66,6 @@ Since the data arrives all at once in sorted order the tree can be layed out det
 
 If possible, the key file should be mmapped.
 
-To minimize searching in the key files the transaction file should provide some sort of indexing.  Compressed bitmaps?  Bloom filters?
+To minimize searching in the key files the master file should provide some sort of indexing by key.  Compressed bitmaps?  Bloom filters?
 
-Note that there are no free lists.  Append-only b-trees don't need them.  The binary trees described here simply waste unused space.  If the wastage is a problem a background process can traverse the trees and create more compact ones as a background task.  If desired the compaction task can eliminate historical (deleted or modified) data.
+Note that there are no free lists.  Append-only b-trees don't need them.  The binary trees described here simply waste unused space.  If the wastage is a problem a background task can traverse the trees and create more compact ones.  If desired the compaction task can eliminate historical (deleted or modified) data.
